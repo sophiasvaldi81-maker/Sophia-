@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nosso Universo — Pedro & Wendy</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Serif romântica, Cursiva delicada e Sans limpa -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&family=Great+Vibes&display=swap"
+    rel="stylesheet"
+  />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#FFFCFD',
+              100: '#FDF0F3',
+              200: '#F7D6DF',
+              300: '#EBB7C6',
+            },
+            wine: {
+              600: '#7A2336',
+              700: '#5C1A28',
+              800: '#45121D',
+              900: '#2E0A12',
+            },
+            gold: {
+              300: '#E6CC84',
+              400: '#D4AF37',
+              500: '#C8A252',
+              600: '#A68236',
+            },
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            script: ['"Great Vibes"', 'cursive'],
+            sans: ['"DM Sans"', 'system-ui', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-ivory: #FFFCFD;
+      --bg-blush: #FDF0F3;
+      --bg-blush-deep: #F7D6DF;
+      --wine: #5C1A28;
+      --wine-soft: #7A2336;
+      --gold: #C8A252;
+      --gold-light: #D4AF37;
+    }
+
+    body {
+      background-color: var(--bg-ivory);
+      color: var(--wine);
+      font-family: 'DM Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Textura sutil de papel artesanal */
+    .paper-texture {
+      background-color: #FFFCFD;
+      background-image:
+        radial-gradient(rgba(200, 162, 82, 0.08) 1px, transparent 0),
+        radial-gradient(rgba(92, 26, 40, 0.04) 1px, transparent 0);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+    }
+
+    /* Borda dourada delicada */
+    .gold-border {
+      border: 1px solid rgba(200, 162, 82, 0.42);
+    }
+
+    .gold-text-gradient {
+      background: linear-gradient(135deg, #A68236 0%, #D4AF37 50%, #C8A252 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* Animações suaves de entrada ao rolar */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Partículas douradas flutuantes no Hero */
+    @keyframes floatSparkle {
+      0%, 100% {
+        transform: translateY(0px) translateX(0px) scale(1);
+        opacity: 0.25;
+      }
+      50% {
+        transform: translateY(-28px) translateX(10px) scale(1.25);
+        opacity: 0.85;
+      }
+    }
+    .sparkle {
+      position: absolute;
+      border-radius: 9999px;
+      background: radial-gradient(circle, #E6CC84 0%, rgba(212, 175, 55, 0) 70%);
+      pointer-events: none;
+      animation: floatSparkle var(--dur, 7s) ease-in-out infinite;
+      animation-delay: var(--delay, 0s);
+    }
+
+    /* Efeito Polaroid */
+    .polaroid-card {
+      background: #fffdfd;
+      box-shadow: 0 14px 35px -12px rgba(92, 26, 40, 0.16), 0 2px 6px rgba(92, 26, 40, 0.06);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+    }
+    .polaroid-card:hover {
+      transform: rotate(0deg) translateY(-6px) scale(1.02) !important;
+      box-shadow: 0 22px 45px -14px rgba(92, 26, 40, 0.24), 0 4px 12px rgba(200, 162, 82, 0.2);
+      z-index: 10;
+    }
+
+    /* Flip card para os 365 motivos */
+    .flip-card {
+      perspective: 1000px;
+    }
+    .flip-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-card-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-face {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      border-radius: 1rem;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Vinil girando */
+    @keyframes spinVinyl {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    .vinyl-spinning {
+      animation: spinVinyl 14s linear infinite;
+    }
+
+    /* Envelope interativo da Carta */
+    .envelope-flap {
+      transform-origin: top center;
+      transition: transform 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .envelope-open .envelope-flap {
+      transform: rotateX(180deg);
+      z-index: 1;
+    }
+    .letter-paper {
+      transition: transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.8s ease;
+    }
+
+    /* Corações flutuantes na Surpresa Final */
+    @keyframes riseHeart {
+      0% {
+        transform: translateY(0) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.95;
+      }
+      100% {
+        transform: translateY(-95vh) scale(1.35) rotate(22deg);
+        opacity: 0;
+      }
+    }
+    .floating-heart {
+      position: fixed;
+      bottom: -40px;
+      pointer-events: none;
+      z-index: 9999;
+      animation: riseHeart var(--dur, 4s) ease-out forwards;
+    }
+
+    /* Barra de rolagem sutil */
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: #FDF0F3; }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(122, 35, 54, 0.35);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(92, 26, 40, 0.55);
+    }
+
+    /* Botão suave com brilho */
+    @keyframes softPulse {
+      0%, 100% { box-shadow: 0 8px 25px -6px rgba(92, 26, 40, 0.45); }
+      50% { box-shadow: 0 12px 32px -4px rgba(200, 162, 82, 0.5); }
+    }
+    .btn-hero {
+      animation: softPulse 3.5s ease-in-out infinite;
+    }
+  </style>
+</head>
+<body class="paper-texture antialiased selection:bg-blush-200 selection:text-wine-800">
+
+  <!-- Toast de notificação discreto (nunca usa alert) -->
+  <div
+    id="toast"
+    class="fixed top-5 left-1/2 -translate-x-1/2 z-[100] pointer-events-none opacity-0 transition-all duration-300 -translate-y-2"
+  >
+    <div class="bg-wine-800 text-blush-50 border border-gold-400/50 px-5 py-2.5 rounded-full shadow-xl text-sm flex items-center gap-2">
+      <span class="text-gold-300">✦</span>
+      <span id="toast-msg">Salvo com carinho</span>
+    </div>
+  </div>
+
+  <!-- Navegação fixa superior elegante -->
+  <header class="fixed top-0 inset-x-0 z-50 transition-all duration-300" id="navbar">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 pt-3">
+      <nav class="bg-blush-50/85 backdrop-blur-md border border-gold-400/30 rounded-full px-4 sm:px-6 py-2.5 flex items-center justify-between shadow-sm">
+        <a href="#inicio" class="flex items-center gap-2 group">
+          <span class="font-script text-2xl sm:text-3xl text-wine-700 leading-none">P &amp; W</span>
+          <span class="hidden sm:inline text-xs uppercase tracking-[0.22em] text-gold-600 font-medium">Nosso Universo</span>
+        </a>
+
+        <!-- Links desktop -->
+        <div class="hidden lg:flex items-center gap-5 text-xs uppercase tracking-[0.14em] text-wine-700/85 font-medium">
+          <a href="#retrospectiva" class="hover:text-gold-600 transition-colors">Retrospectiva</a>
+          <a href="#galeria" class="hover:text-gold-600 transition-colors">Galeria</a>
+          <a href="#motivos" class="hover:text-gold-600 transition-colors">365 Motivos</a>
+          <a href="#musica" class="hover:text-gold-600 transition-colors">Música</a>
+          <a href="#carta" class="hover:text-gold-600 transition-colors">Carta</a>
+          <a href="#futuro" class="hover:text-gold-600 transition-colors">Futuro</a>
+          <a href="#surpresa" class="text-wine-700 hover:text-gold-600 transition-colors font-semibold">Surpresa</a>
+        </div>
+
+        <!-- Botão menu mobile -->
+        <button
+          id="mobile-menu-btn"
+          aria-label="Abrir menu"
+          class="lg:hidden p-2 rounded-full text-wine-700 hover:bg-blush-100 transition-colors"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 7h16M4 12h16M4 17h16" />
+          </svg>
+        </button>
+      </nav>
+
+      <!-- Drawer mobile -->
+      <div
+        id="mobile-menu"
+        class="hidden lg:hidden mt-2 bg-blush-50/95 backdrop-blur-md border border-gold-400/35 rounded-3xl p-4 shadow-xl"
+      >
+        <div class="grid grid-cols-2 gap-2 text-center text-xs uppercase tracking-[0.14em] font-medium text-wine-700">
+          <a href="#inicio" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Início</a>
+          <a href="#retrospectiva" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Retrospectiva</a>
+          <a href="#galeria" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Galeria</a>
+          <a href="#motivos" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">365 Motivos</a>
+          <a href="#musica" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Música</a>
+          <a href="#carta" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Carta</a>
+          <a href="#futuro" class="mobile-link py-2.5 px-3 rounded-2xl hover:bg-blush-100">Futuro</a>
+          <a href="#surpresa" class="mobile-link py-2.5 px-3 rounded-2xl bg-blush-100 text-wine-800">Surpresa ❤️</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- =====================================================
+         1. PÁGINA INICIAL (HERO)
+    ====================================================== -->
+    <section
+      id="inicio"
+      class="relative min-h-screen flex items-center justify-center pt-24 pb-16 px-4 sm:px-6 overflow-hidden"
+      style="background: linear-gradient(160deg, #FFFCFD 0%, #FDF0F3 45%, #F7D6DF 100%);"
+    >
+      <!-- Partículas douradas -->
+      <div id="hero-sparkles" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+
+      <!-- Brilhos suaves de fundo -->
+      <div class="absolute -top-24 -left-24 w-80 h-80 rounded-full bg-gold-300/20 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-24 -right-24 w-96 h-96 rounded-full bg-wine-600/15 blur-3xl pointer-events-none"></div>
+
+      <div class="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+        <!-- Coluna de texto -->
+        <div class="lg:col-span-6 text-center lg:text-left order-2 lg:order-1">
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blush-50/85 gold-border shadow-sm mb-5">
+            <span class="text-gold-500 text-xs">✦</span>
+            <span class="text-xs uppercase tracking-[0.22em] text-wine-700 font-medium">Minha liz</span>
+            <span class="text-gold-500 text-xs">✦</span>
+          </div>
+
+          <h1 class="font-serif text-5xl sm:text-6xl md:text-7xl font-semibold text-wine-800 leading-[1.04] tracking-tight">
+            Nosso Universo
+          </h1>
+          <p class="font-script text-3xl sm:text-4xl text-gold-600 mt-1 mb-5">
+            Uma história que eu escolheria viver mil vezes
+          </p>
+
+          <p class="font-serif italic text-xl sm:text-2xl text-wine-700/90 leading-relaxed max-w-xl mx-auto lg:mx-0 mb-6">
+            “Se eu pudesse escolher novamente, em todas as vidas, ainda seria você.”
+          </p>
+
+          <!-- Contador de tempo juntos -->
+          <div class="bg-blush-50/85 backdrop-blur-sm gold-border rounded-3xl p-4 sm:p-5 shadow-md max-w-lg mx-auto lg:mx-0 mb-8">
+            <p class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold mb-2">
+              Pedro &amp; Wendy — Meu bem • Desde 26/10/2026
+            </p>
+            <div id="live-counter" class="grid grid-cols-4 gap-2 text-center">
+              <div class="bg-blush-100/80 rounded-2xl py-2.5 px-1">
+                <div id="cnt-days" class="font-serif text-2xl sm:text-3xl font-bold text-wine-800 leading-none">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-wine-600 mt-1">dias</div>
+              </div>
+              <div class="bg-blush-100/80 rounded-2xl py-2.5 px-1">
+                <div id="cnt-hours" class="font-serif text-2xl sm:text-3xl font-bold text-wine-800 leading-none">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-wine-600 mt-1">horas</div>
+              </div>
+              <div class="bg-blush-100/80 rounded-2xl py-2.5 px-1">
+                <div id="cnt-mins" class="font-serif text-2xl sm:text-3xl font-bold text-wine-800 leading-none">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-wine-600 mt-1">min</div>
+              </div>
+              <div class="bg-blush-100/80 rounded-2xl py-2.5 px-1">
+                <div id="cnt-secs" class="font-serif text-2xl sm:text-3xl font-bold text-wine-800 leading-none">0</div>
+                <div class="text-[10px] uppercase tracking-wider text-wine-600 mt-1">seg</div>
+              </div>
+            </div>
+            <p id="cnt-status" class="text-xs text-wine-600/80 mt-2.5 italic">
+              Contando cada segundo ao lado da minha pessoa favorita.
+            </p>
+          </div>
+
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3">
+            <a
+              href="#retrospectiva"
+              class="btn-hero inline-flex items-center gap-2.5 bg-wine-700 hover:bg-wine-800 text-blush-50 px-8 py-3.5 rounded-full text-sm uppercase tracking-[0.18em] font-medium transition-all duration-300"
+            >
+              <span>Começar nossa história</span>
+              <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Coluna da Foto em destaque -->
+        <div class="lg:col-span-6 order-1 lg:order-2 flex justify-center">
+          <div class="relative w-full max-w-md">
+            <!-- Moldura dourada deslocada atrás -->
+            <div class="hidden sm:block absolute -inset-3 rounded-[2.2rem] border border-gold-400/50 rotate-2 pointer-events-none"></div>
+            <div class="relative bg-blush-50 p-3 sm:p-4 rounded-[2rem] shadow-2xl border border-gold-400/40">
+              <div
+                id="hero-photo-container"
+                class="relative w-full aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-gradient-to-br from-blush-100 via-blush-200/60 to-wine-600/15 flex flex-col items-center justify-center text-center p-6"
+              >
+                <img
+                  id="hero-photo-img"
+                  src=""
+                  alt="Foto de Pedro e Wendy"
+                  class="hidden w-full h-full object-cover"
+                />
+                <div id="hero-photo-placeholder" class="flex flex-col items-center gap-3">
+                  <div class="w-16 h-16 rounded-full bg-blush-50/90 border border-gold-400/45 flex items-center justify-center shadow-sm">
+                    <svg class="w-7 h-7 text-wine-600" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                    </svg>
+                  </div>
+                  <p class="font-serif text-2xl text-wine-700">Nossa foto favorita</p>
+                  <p class="text-xs text-wine-600/80 max-w-xs">
+                    Toque no botão abaixo para escolher uma foto sua com a Wendy direto do celular ou computador.
+                  </p>
+                </div>
+              </div>
+
+              <!-- Rodapé discreto da moldura com upload -->
+              <div class="mt-3 flex items-center justify-between gap-2 px-1">
+                <span class="font-script text-xl text-wine-700">Pedro &amp; Wendy</span>
+                <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-xs font-medium transition-colors border border-gold-400/30">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" />
+                  </svg>
+                  <span>Trocar foto</span>
+                  <input id="hero-photo-input" type="file" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         2. NOSSA RETROSPECTIVA (LINHA DO TEMPO INTERATIVA)
+    ====================================================== -->
+    <section id="retrospectiva" class="py-20 sm:py-24 px-4 sm:px-6 bg-blush-50">
+      <div class="max-w-5xl mx-auto">
+        <div class="text-center mb-16 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo I</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">Nossa Retrospectiva</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">Cada passo até aqui</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-wine-700/80 max-w-2xl mx-auto leading-relaxed">
+            Um espaço feito à mão para guardarmos cada capítulo real da nossa história. Clique em
+            <strong class="font-semibold text-wine-800">Editar</strong> em qualquer etapa para adicionar a data, foto e suas palavras.
+          </p>
+        </div>
+
+        <!-- Linha do tempo renderizada via JS -->
+        <div class="relative">
+          <div class="hidden md:block absolute left-1/2 top-0 bottom-0 w-px bg-gradient-to-b from-gold-400/20 via-gold-400/70 to-gold-400/20 -translate-x-1/2"></div>
+          <div class="md:hidden absolute left-4 top-0 bottom-0 w-px bg-gradient-to-b from-gold-400/20 via-gold-400/70 to-gold-400/20"></div>
+          <div id="timeline-container" class="space-y-10"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         3. NOSSA GALERIA DE FOTOS (POLAROIDS)
+    ====================================================== -->
+    <section id="galeria" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-blush-100/70 to-blush-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo II</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">Meus registros favoritos de nós</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">Pequenos instantes eternizados</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-wine-700/80 max-w-2xl mx-auto">
+            Nenhuma foto genérica substitui as nossas lembranças. Adicione suas fotos favoritas em formato Polaroid com datas e legendas românticas.
+          </p>
+
+          <button
+            id="open-add-photo-btn"
+            class="mt-6 inline-flex items-center gap-2 bg-wine-700 hover:bg-wine-800 text-blush-50 px-6 py-3 rounded-full text-xs uppercase tracking-[0.18em] font-medium shadow-md transition-all"
+          >
+            <svg class="w-4 h-4 text-gold-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+            <span>Adicionar Polaroid</span>
+          </button>
+        </div>
+
+        <div id="gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 sm:gap-10"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         4. 365 MOTIVOS PARA AMAR VOCÊ
+    ====================================================== -->
+    <section id="motivos" class="py-20 sm:py-24 px-4 sm:px-6 bg-blush-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-10 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo III</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">365 Motivos para Amar Você</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">Um para cada dia do ano, e ainda faltam</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-wine-700/80 max-w-2xl mx-auto">
+            Toque em qualquer cartão para virar e revelar um motivo. Você também pode editar qualquer frase para deixá-la ainda mais com a cara de vocês.
+          </p>
+        </div>
+
+        <!-- Controles dos 365 motivos -->
+        <div class="bg-blush-100/75 gold-border rounded-3xl p-4 sm:p-5 mb-8 flex flex-col md:flex-row items-center justify-between gap-4">
+          <div class="flex flex-wrap items-center justify-center gap-2">
+            <button
+              id="reason-of-day-btn"
+              class="px-4 py-2 rounded-full bg-wine-700 hover:bg-wine-800 text-blush-50 text-xs uppercase tracking-[0.14em] font-medium transition-colors"
+            >
+              ✦ Motivo do dia
+            </button>
+            <button
+              id="random-reason-btn"
+              class="px-4 py-2 rounded-full bg-blush-50 hover:bg-blush-200 text-wine-700 gold-border text-xs uppercase tracking-[0.14em] font-medium transition-colors"
+            >
+              Sortear um motivo
+            </button>
+          </div>
+
+          <div class="flex items-center gap-2 w-full md:w-auto justify-center">
+            <input
+              id="reason-search"
+              type="number"
+              min="1"
+              max="365"
+              placeholder="Ir para nº (1-365)"
+              class="w-40 px-3.5 py-2 rounded-full bg-blush-50 gold-border text-sm text-wine-800 placeholder:text-wine-600/50 focus:outline-none focus:ring-2 focus:ring-gold-400/50"
+            />
+            <button
+              id="reason-search-btn"
+              class="px-4 py-2 rounded-full bg-wine-700/10 hover:bg-wine-700/20 text-wine-800 text-xs uppercase tracking-wider font-medium transition-colors"
+            >
+              Ir
+            </button>
+          </div>
+        </div>
+
+        <!-- Destaque (Motivo do dia / Sorteado) -->
+        <div id="featured-reason-box" class="hidden mb-8 bg-gradient-to-br from-wine-800 to-wine-700 text-blush-50 rounded-3xl p-6 sm:p-8 shadow-xl border border-gold-400/45 text-center relative">
+          <button id="close-featured-reason" class="absolute top-4 right-4 text-blush-200 hover:text-white text-sm" aria-label="Fechar destaque">✕</button>
+          <p id="featured-reason-label" class="text-xs uppercase tracking-[0.25em] text-gold-300 font-semibold mb-2">Motivo em destaque</p>
+          <p id="featured-reason-text" class="font-serif italic text-2xl sm:text-3xl leading-relaxed max-w-2xl mx-auto"></p>
+          <button id="edit-featured-reason-btn" class="mt-5 px-4 py-1.5 rounded-full bg-blush-50/15 hover:bg-blush-50/25 border border-gold-300/40 text-xs uppercase tracking-wider text-gold-300 transition-colors">
+            Personalizar este motivo
+          </button>
+        </div>
+
+        <!-- Grade paginada de cartões -->
+        <div id="reasons-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <!-- Paginação -->
+        <div class="mt-8 flex items-center justify-center gap-3">
+          <button id="reasons-prev" class="px-4 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-xs uppercase tracking-wider font-medium transition-colors disabled:opacity-40">
+            ← Anterior
+          </button>
+          <span id="reasons-page-info" class="text-xs sm:text-sm font-medium text-wine-700 px-3">Página 1</span>
+          <button id="reasons-next" class="px-4 py-2 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-xs uppercase tracking-wider font-medium transition-colors disabled:opacity-40">
+            Próxima →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         5. NOSSA MÚSICA
+    ====================================================== -->
+    <section id="musica" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-blush-100/80 to-blush-200/45">
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo IV</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">Nossa Música</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">A trilha do que a gente sente</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+        </div>
+
+        <div class="bg-blush-50/95 gold-border rounded-[2rem] p-6 sm:p-10 shadow-xl grid grid-cols-1 md:grid-cols-12 gap-8 items-center reveal">
+          <!-- Vinil + Capa personalizada -->
+          <div class="md:col-span-5 flex flex-col items-center">
+            <div class="relative w-56 h-56 sm:w-64 sm:h-64 flex items-center justify-center">
+              <!-- Disco de vinil -->
+              <div
+                id="vinyl-disc"
+                class="w-full h-full rounded-full shadow-2xl border-4 border-wine-900 flex items-center justify-center relative"
+                style="background: repeating-radial-gradient(circle, #1f1417 0px, #1f1417 4px, #351d23 5px, #1f1417 7px);"
+              >
+                <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full overflow-hidden border-2 border-gold-400/70 bg-blush-100 flex items-center justify-center">
+                  <img id="music-cover-img" src="" alt="Capa personalizada" class="hidden w-full h-full object-cover" />
+                  <div id="music-cover-placeholder" class="text-center px-2">
+                    <p class="font-script text-2xl text-wine-700 leading-none">P &amp; W</p>
+                    <p class="text-[9px] uppercase tracking-widest text-gold-600 mt-1">Nossa capa</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <label class="mt-4 cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-xs font-medium gold-border transition-colors">
+              <span>Trocar capa</span>
+              <input id="music-cover-input" type="file" accept="image/*" class="hidden" />
+            </label>
+          </div>
+
+          <!-- Detalhes e player -->
+          <div class="md:col-span-7 text-center md:text-left">
+            <p class="text-[11px] uppercase tracking-[0.22em] text-gold-600 font-semibold">Trilha do nosso amor</p>
+            <h3 class="font-serif text-3xl sm:text-4xl font-semibold text-wine-800 mt-1">Pela Luz dos Olhos Teus</h3>
+            <p class="text-sm text-wine-600 font-medium mt-0.5">Miúcha &amp; Antônio Carlos Jobim</p>
+
+            <!-- Frase editável -->
+            <div class="mt-5 bg-blush-100/70 rounded-2xl p-4 gold-border">
+              <p id="music-quote-text" class="font-serif italic text-lg text-wine-700 leading-relaxed"></p>
+              <button id="edit-music-quote-btn" class="mt-2 text-[11px] uppercase tracking-wider text-gold-600 hover:text-wine-800 font-semibold">
+                Editar frase
+              </button>
+            </div>
+
+            <!-- Player de áudio (sem autoplay) -->
+            <div class="mt-6 space-y-3">
+              <audio id="couple-audio" controls class="w-full hidden"></audio>
+
+              <div id="audio-empty-note" class="text-xs text-wine-600/80 italic bg-blush-100/50 rounded-xl p-3">
+                Nenhum áudio carregado ainda. Cole um link direto (.mp3) ou escolha um arquivo do seu celular/computador (sem reprodução automática).
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input
+                  id="audio-url-input"
+                  type="url"
+                  placeholder="Cole um link direto de áudio (.mp3)..."
+                  class="flex-1 px-3.5 py-2 rounded-full bg-blush-50 gold-border text-xs text-wine-800 placeholder:text-wine-600/50 focus:outline-none focus:ring-2 focus:ring-gold-400/40"
+                />
+                <button
+                  id="save-audio-url-btn"
+                  class="px-4 py-2 rounded-full bg-wine-700 hover:bg-wine-800 text-blush-50 text-xs uppercase tracking-wider font-medium transition-colors"
+                >
+                  Usar link
+                </button>
+              </div>
+
+              <label class="inline-flex items-center gap-2 cursor-pointer text-xs text-wine-700 hover:text-gold-600 font-medium">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M9 19V6l12-3v13M9 19c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2zm12-3c0 1.105-1.343 2-3 2s-3-.895-3-2 1.343-2 3-2 3 .895 3 2z" />
+                </svg>
+                <span>Ou carregar arquivo de áudio do dispositivo</span>
+                <input id="audio-file-input" type="file" accept="audio/*" class="hidden" />
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         6. UMA CARTA PARA VOCÊ (ENVELOPE INTERATIVO)
+    ====================================================== -->
+    <section id="carta" class="py-20 sm:py-24 px-4 sm:px-6 bg-blush-50">
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo V</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">Uma Carta para Você</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">Com o coração aberto</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+          <p class="text-sm text-wine-700/80">Toque no selo de cera para abrir o envelope.</p>
+        </div>
+
+        <!-- Envelope -->
+        <div id="envelope-wrapper" class="relative mx-auto max-w-xl reveal">
+          <div
+            id="envelope-closed"
+            class="cursor-pointer bg-gradient-to-br from-[#FBF4F6] to-[#F4E1E6] gold-border rounded-3xl p-10 sm:p-14 shadow-xl text-center relative overflow-hidden transition-transform duration-300 hover:scale-[1.015]"
+          >
+            <!-- Abas visuais do envelope -->
+            <div class="absolute inset-x-0 top-0 h-24 bg-gradient-to-b from-blush-200/70 to-transparent pointer-events-none" style="clip-path: polygon(0 0, 100% 0, 50% 100%);"></div>
+            <div class="relative z-10 flex flex-col items-center">
+              <p class="font-script text-3xl sm:text-4xl text-wine-700 mb-6">Para Wendy, meu bem</p>
+              <!-- Selo de cera -->
+              <div class="w-20 h-20 rounded-full bg-gradient-to-br from-wine-600 to-wine-900 border-2 border-gold-300 shadow-lg flex items-center justify-center transform transition-transform hover:scale-110">
+                <span class="font-serif font-bold text-gold-300 text-lg tracking-wider">P&amp;W</span>
+              </div>
+              <p class="mt-6 text-xs uppercase tracking-[0.22em] text-gold-600 font-semibold">Toque para abrir a carta</p>
+            </div>
+          </div>
+
+          <!-- Papel da carta aberto -->
+          <div
+            id="letter-content-card"
+            class="hidden bg-[#FFFDFA] gold-border rounded-3xl p-6 sm:p-12 shadow-2xl relative"
+            style="background-image: linear-gradient(transparent 31px, rgba(200,162,82,0.12) 32px); background-size: 100% 32px;"
+          >
+            <div class="flex items-center justify-between mb-6 pb-3 border-b border-gold-400/30">
+              <span class="font-script text-2xl text-gold-600">Minha liz,</span>
+              <div class="flex items-center gap-2">
+                <button
+                  id="edit-letter-btn"
+                  class="px-3 py-1 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-[11px] uppercase tracking-wider font-medium transition-colors"
+                >
+                  Editar carta
+                </button>
+                <button
+                  id="close-letter-btn"
+                  class="px-3 py-1 rounded-full bg-wine-700/10 hover:bg-wine-700/20 text-wine-700 text-[11px] uppercase tracking-wider font-medium transition-colors"
+                >
+                  Fechar
+                </button>
+              </div>
+            </div>
+
+            <div id="letter-body" class="font-serif text-lg sm:text-xl text-wine-800/95 leading-[1.85] whitespace-pre-line"></div>
+
+            <div class="mt-8 text-right">
+              <p class="text-xs uppercase tracking-[0.2em] text-gold-600 font-medium">Com todo o meu amor,</p>
+              <p class="font-script text-4xl text-wine-700 mt-1">Pedro</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         7. NOSSO FUTURO
+    ====================================================== -->
+    <section id="futuro" class="py-20 sm:py-24 px-4 sm:px-6 bg-gradient-to-b from-blush-100/70 to-blush-50">
+      <div class="max-w-6xl mx-auto">
+        <div class="text-center mb-12 reveal">
+          <p class="text-xs uppercase tracking-[0.26em] text-gold-600 font-semibold mb-2">Capítulo VI</p>
+          <h2 class="font-serif text-4xl sm:text-5xl text-wine-800 font-semibold">Ainda temos tanta história para viver</h2>
+          <p class="font-script text-3xl text-gold-600 mt-1">Nossos planos, sonhos e próximos capítulos</p>
+          <div class="w-20 h-px bg-gold-400/70 mx-auto my-5"></div>
+          <p class="text-sm sm:text-base text-wine-700/80 max-w-2xl mx-auto">
+            Adicione novos sonhos em cada categoria e marque como realizado sempre que vivermos mais um momento juntos.
+          </p>
+        </div>
+
+        <div id="future-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8"></div>
+      </div>
+    </section>
+
+    <!-- =====================================================
+         8. SURPRESA FINAL
+    ====================================================== -->
+    <section
+      id="surpresa"
+      class="relative py-24 sm:py-32 px-4 sm:px-6 overflow-hidden text-center"
+      style="background: linear-gradient(170deg, #45121D 0%, #5C1A28 50%, #7A2336 100%);"
+    >
+      <div class="absolute inset-0 pointer-events-none opacity-25" style="background-image: radial-gradient(circle at 20% 30%, #E6CC84 0%, transparent 40%), radial-gradient(circle at 80% 70%, #F7D6DF 0%, transparent 45%);"></div>
+
+      <div class="relative z-10 max-w-3xl mx-auto">
+        <p class="text-xs uppercase tracking-[0.28em] text-gold-300 font-semibold mb-3">Capítulo Final</p>
+        <h2 class="font-script text-5xl sm:text-6xl text-blush-50 mb-8">Para sempre você</h2>
+
+        <!-- Moldura da foto final -->
+        <div class="max-w-sm mx-auto bg-blush-50 p-3 rounded-[2rem] shadow-2xl border border-gold-300/60 mb-10">
+          <div class="aspect-[4/5] rounded-[1.5rem] overflow-hidden bg-blush-100 flex flex-col items-center justify-center p-5">
+            <img id="final-photo-img" src="" alt="Pedro e Wendy — Surpresa final" class="hidden w-full h-full object-cover" />
+            <div id="final-photo-placeholder" class="text-center">
+              <p class="font-script text-3xl text-wine-700 mb-2">Nossa foto final</p>
+              <p class="text-xs text-wine-600/80">Escolha uma foto especial de vocês para encerrar o livro.</p>
+            </div>
+          </div>
+          <label class="mt-2.5 inline-flex cursor-pointer items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-xs font-medium transition-colors">
+            <span>Escolher foto</span>
+            <input id="final-photo-input" type="file" accept="image/*" class="hidden" />
+          </label>
+        </div>
+
+        <blockquote class="font-serif italic text-2xl sm:text-3xl text-blush-50/95 leading-relaxed mb-6">
+          “De todas as coincidências da vida, você foi a minha favorita. Obrigado por ser parte da minha história. Eu te escolheria hoje, amanhã e em todas as outras oportunidades que a vida me desse.”
+        </blockquote>
+
+        <p class="text-sm text-gold-300/95 mb-8">
+          Eu te amo, Wendy Mary Lemos Faria dos Santos • Minha liz
+        </p>
+
+        <button
+          id="love-burst-btn"
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-blush-100 via-blush-50 to-gold-300 text-wine-800 px-9 py-4 rounded-full font-semibold text-sm sm:text-base shadow-2xl hover:scale-105 active:scale-95 transition-transform"
+        >
+          <span>Eu te amo ❤️</span>
+        </button>
+
+        <p id="love-reply" class="mt-6 text-blush-100/90 font-serif italic text-xl opacity-0 transition-opacity duration-500">
+          Para sempre o seu Pedro, meu bem. ❤️
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-wine-900 text-blush-200/80 text-center py-8 px-4 text-xs border-t border-gold-400/20">
+    <p class="font-script text-2xl text-gold-300 mb-1">Nosso Universo</p>
+    <p>Feito com todo o amor por Pedro para Wendy • Desde 26/10/2026</p>
+  </footer>
+
+  <!-- =====================================================
+       MODAIS ELEGANTES (Edição, Polaroid, Lightbox)
+  ====================================================== -->
+
+  <!-- Modal genérico de edição de texto -->
+  <div id="edit-modal" class="fixed inset-0 z-[90] hidden items-center justify-center bg-wine-900/65 backdrop-blur-sm p-4">
+    <div class="bg-blush-50 gold-border rounded-3xl max-w-lg w-full p-6 shadow-2xl">
+      <h3 id="edit-modal-title" class="font-serif text-2xl text-wine-800 font-semibold mb-4">Editar</h3>
+      <div id="edit-modal-fields" class="space-y-3"></div>
+      <div class="mt-6 flex justify-end gap-2">
+        <button id="edit-modal-cancel" class="px-4 py-2 rounded-full bg-blush-100 text-wine-700 text-xs uppercase tracking-wider font-medium">Cancelar</button>
+        <button id="edit-modal-save" class="px-5 py-2 rounded-full bg-wine-700 text-blush-50 text-xs uppercase tracking-wider font-medium">Salvar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Lightbox da Galeria -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[95] hidden items-center justify-center bg-wine-900/80 backdrop-blur-md p-4">
+    <div class="relative max-w-2xl w-full bg-blush-50 p-4 sm:p-5 rounded-3xl shadow-2xl gold-border">
+      <button id="lightbox-close" class="absolute -top-3 -right-3 w-9 h-9 rounded-full bg-wine-800 text-blush-50 border border-gold-300 shadow-lg flex items-center justify-center text-sm">✕</button>
+      <div class="rounded-2xl overflow-hidden bg-blush-100 max-h-[65vh] flex items-center justify-center">
+        <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain max-h-[65vh]" />
+      </div>
+      <div class="mt-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div>
+          <p id="lightbox-caption" class="font-serif text-xl text-wine-800"></p>
+          <p id="lightbox-date" class="text-xs text-gold-600 uppercase tracking-wider"></p>
+        </div>
+        <button id="lightbox-delete" class="self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-wine-700/10 hover:bg-wine-700/20 text-wine-700 text-xs font-medium">
+          Remover foto
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================
+       JAVASCRIPT: Lógica, Persistência e Interatividade
+  ====================================================== -->
+  <script>
+    const STORAGE_KEY = 'nosso_universo_pedro_wendy_v1';
+
+    // Dados iniciais (sem inventar acontecimentos falsos)
+    const defaultTimeline = [
+      { id: 1, title: 'Como tudo começou', date: '', subtitle: 'O primeiro capítulo', text: 'Espaço reservado para contar como os nossos caminhos se cruzaram.', image: '' },
+      { id: 2, title: 'Nosso primeiro contato', date: '', subtitle: 'Quando a conversa começou', text: 'Adicione aqui a data e a lembrança da nossa primeira conversa.', image: '' },
+      { id: 3, title: 'O primeiro encontro', date: '', subtitle: 'O frio na barriga', text: 'Conte aqui como foi esse dia especial e adicione uma foto nossa.', image: '' },
+      {
+        id: 4,
+        title: 'O início do namoro',
+        date: '2026-10-26',
+        subtitle: 'Quando eu soube que era você',
+        text: 'Desde o momento que eu percebi que te amava eu fiquei mais feliz e minha vida ganhou cor. Desde que eu pude te ver com outros olhos, eu vi a mulher linda e perfeita que você é.',
+        image: '',
+      },
+      { id: 5, title: 'Nossos momentos mais engraçados', date: '', subtitle: 'Nossas risadas', text: 'Espaço para registrar as piadas internas e os dias em que a gente riu até doer a barriga.', image: '' },
+      { id: 6, title: 'Viagens e passeios', date: '', subtitle: 'Nossos caminhos juntos', text: 'Adicione aqui os passeios e lugares especiais que já vivemos juntos.', image: '' },
+      { id: 7, title: 'Datas especiais', date: '', subtitle: 'Dias que viraram memória', text: 'Guarde aqui os aniversários, comemorações e datas que ficaram no coração.', image: '' },
+      { id: 8, title: 'Momentos inesquecíveis', date: '', subtitle: 'Guardados para sempre', text: 'Escreva sobre os instantes que fizeram o tempo parar quando estávamos juntos.', image: '' },
+      {
+        id: 9,
+        title: 'Tudo que vivemos e construímos juntos',
+        date: '',
+        subtitle: 'Superando e crescendo lado a lado',
+        text: 'Embora a gente passe por momentos difíceis, a gente sempre supera juntos — e por isso eu venho melhorando cada dia para ser alguém perfeito para você.',
+        image: '',
+      },
+    ];
+
+    const defaultLetter = `Meu bem,
+
+Desde o momento em que eu percebi que te amava, eu fiquei mais feliz e a minha vida ganhou cor. Quando passei a te ver com outros olhos, enxerguei a mulher linda, forte e perfeita que você é.
+
+Eu sei que nem todos os dias são fáceis e que às vezes a gente passa por momentos difíceis, mas é justamente o fato de sempre superarmos tudo juntos que me dá mais certeza do que nós temos. Você me inspira a melhorar a cada dia, a ser alguém cada vez mais à altura do amor que a gente constrói.
+
+São os pequenos momentos ao seu lado que fazem tudo valer a pena. Eu amo dividir a minha vida com você, cuidar de você e imaginar todos os sonhos que ainda vamos realizar juntos.
+
+Você é a minha pessoa favorita no mundo inteiro, minha paz e a minha melhor escolha.
+
+Eu te amo, Wendy Mary Lemos Faria dos Santos — Minha liz.`;
+
+    const defaultFuture = [
+      {
+        key: 'lugares',
+        title: 'Lugares que queremos conhecer',
+        icon: '✈️',
+        items: [{ id: 1, text: 'Adicionar um destino especial...', done: false }],
+      },
+      {
+        key: 'experiencias',
+        title: 'Experiências que queremos viver',
+        icon: '✨',
+        items: [{ id: 1, text: 'Fazer um jantar romântico feito por nós dois', done: false }],
+      },
+      {
+        key: 'sonhos',
+        title: 'Sonhos que queremos realizar',
+        icon: '💍',
+        items: [{ id: 1, text: 'Continuar crescendo e vencendo juntos', done: false }],
+      },
+      {
+        key: 'registros',
+        title: 'Momentos que ainda queremos registrar',
+        icon: '📸',
+        items: [{ id: 1, text: 'Fazer um ensaio de fotos nosso bem lindo', done: false }],
+      },
+    ];
+
+    // Gera 365 motivos românticos, variados e sinceros
+    function generate365Reasons() {
+      const bases = [
+        'Pelo seu sorriso que ilumina qualquer dia meu, minha liz.',
+        'Porque desde que percebi que te amava, minha vida ganhou cor.',
+        'Pela mulher linda e perfeita que você é em cada detalhe.',
+        'Porque mesmo nos momentos difíceis, a gente sempre supera juntos.',
+        'Por me inspirar a ser uma pessoa melhor a cada dia.',
+        'Pelo jeito carinhoso que você me faz sentir em casa.',
+        'Porque te chamar de “meu bem” é a minha parte favorita do dia.',
+        'Pela paz que eu sinto quando estou perto de você.',
+        'Pelos pequenos momentos simples que viram grandes memórias ao seu lado.',
+        'Pela sua força, mesmo quando o dia não está fácil.',
+        'Porque você é a minha pessoa favorita no mundo inteiro.',
+        'Pelo jeito como você me olha e muda meu humor na hora.',
+        'Porque com você eu posso ser exatamente quem eu sou.',
+        'Por toda a parceria que a gente constrói juntos.',
+        'Porque cada plano meu para o futuro tem você dentro.',
+      ];
+      const qualifiers = [
+        'e eu agradeceria todos os dias por ter te encontrado.',
+        'e eu escolheria viver isso com você mil vezes.',
+        'porque amar você deixa tudo mais leve.',
+        'e nada no mundo se compara ao que eu sinto por você.',
+        'meu bem, você é a minha melhor coincidência.',
+        'minha liz, você traz luz até para os dias nublados.',
+        'e isso só me faz ter mais certeza de nós dois.',
+        'e eu me apaixono por você de novo a cada detalhe.',
+        'porque você merece o amor mais bonito que existe.',
+        'e estar com você é o meu lugar seguro.',
+      ];
+      const list = [];
+      for (let i = 1; i <= 365; i++) {
+        if (i <= bases.length) {
+          list.push(bases[i - 1]);
+        } else {
+          const b = bases[(i * 7) % bases.length].replace(/\.$/, '');
+          const q = qualifiers[(i * 3) % qualifiers.length];
+          list.push(`${b} — ${q}`);
+        }
+      }
+      return list;
+    }
+
+    // Estado global salvo no localStorage
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) return JSON.parse(raw);
+      } catch (e) {
+        console.warn('Erro ao carregar dados:', e);
+      }
+      return {
+        heroPhoto: '',
+        finalPhoto: '',
+        musicCover: '',
+        musicUrl: '',
+        musicQuote: '“Pela luz dos olhos teus” me lembra você porque, minha liz, desde que te vi com outros olhos a minha vida ganhou cor e luz.',
+        timeline: defaultTimeline,
+        gallery: [],
+        reasons: generate365Reasons(),
+        letter: defaultLetter,
+        future: defaultFuture,
+      };
+    }
+
+    let state = loadState();
+    let reasonsPage = 1;
+    const REASONS_PER_PAGE = 12;
+    let currentFeaturedReasonIdx = null;
+    let activeLightboxId = null;
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        showToast('Espaço de armazenamento cheio. Tente uma foto menor.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      toast.classList.remove('opacity-0', '-translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0', '-translate-y-2');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    // Leitura de imagem local com compressão leve para caber bem no localStorage
+    function readImageFile(file, callback) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxW = 1100;
+          let { width, height } = img;
+          if (width > maxW) {
+            height = Math.round((height * maxW) / width);
+            width = maxW;
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = width;
+          canvas.height = height;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, width, height);
+          callback(canvas.toDataURL('image/jpeg', 0.82));
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    // Partículas douradas no Hero
+    function initSparkles() {
+      const container = document.getElementById('hero-sparkles');
+      for (let i = 0; i < 20; i++) {
+        const dot = document.createElement('div');
+        dot.className = 'sparkle';
+        const size = Math.random() * 14 + 6;
+        dot.style.width = `${size}px`;
+        dot.style.height = `${size}px`;
+        dot.style.left = `${Math.random() * 100}%`;
+        dot.style.top = `${Math.random() * 100}%`;
+        dot.style.setProperty('--dur', `${5 + Math.random() * 7}s`);
+        dot.style.setProperty('--delay', `${Math.random() * 4}s`);
+        container.appendChild(dot);
+      }
+    }
+
+    // Contador ao vivo desde 26/10/2026
+    function updateCounter() {
+      const start = new Date('2026-10-26T00:00:00');
+      const now = new Date();
+      let diff = Math.floor((now - start) / 1000);
+      const statusEl = document.getElementById('cnt-status');
+
+      if (diff < 0) {
+        diff = Math.abs(diff);
+        statusEl.textContent = 'Contagem regressiva para o nosso grande dia (26/10/2026).';
+      } else {
+        statusEl.textContent = 'Contando cada segundo ao lado da minha pessoa favorita.';
+      }
+
+      const days = Math.floor(diff / 86400);
+      const hours = Math.floor((diff % 86400) / 3600);
+      const mins = Math.floor((diff % 3600) / 60);
+      const secs = diff % 60;
+
+      document.getElementById('cnt-days').textContent = days;
+      document.getElementById('cnt-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cnt-mins').textContent = String(mins).padStart(2, '0');
+      document.getElementById('cnt-secs').textContent = String(secs).padStart(2, '0');
+    }
+
+    // Fotos Hero e Surpresa Final
+    function renderStaticPhotos() {
+      const heroImg = document.getElementById('hero-photo-img');
+      const heroPh = document.getElementById('hero-photo-placeholder');
+      if (state.heroPhoto) {
+        heroImg.src = state.heroPhoto;
+        heroImg.classList.remove('hidden');
+        heroPh.classList.add('hidden');
+      }
+
+      const finalImg = document.getElementById('final-photo-img');
+      const finalPh = document.getElementById('final-photo-placeholder');
+      if (state.finalPhoto) {
+        finalImg.src = state.finalPhoto;
+        finalImg.classList.remove('hidden');
+        finalPh.classList.add('hidden');
+      }
+
+      const coverImg = document.getElementById('music-cover-img');
+      const coverPh = document.getElementById('music-cover-placeholder');
+      if (state.musicCover) {
+        coverImg.src = state.musicCover;
+        coverImg.classList.remove('hidden');
+        coverPh.classList.add('hidden');
+      }
+    }
+
+    // Formata data yyyy-mm-dd -> dd/mm/yyyy
+    function formatDateBR(d) {
+      if (!d) return 'Adicionar data';
+      const parts = d.split('-');
+      if (parts.length !== 3) return d;
+      return `${parts[2]}/${parts[1]}/${parts[0]}`;
+    }
+
+    // Modal genérico de edição
+    function openEditModal(title, fields, onSave) {
+      const modal = document.getElementById('edit-modal');
+      document.getElementById('edit-modal-title').textContent = title;
+      const box = document.getElementById('edit-modal-fields');
+      box.innerHTML = '';
+
+      fields.forEach((f) => {
+        const wrap = document.createElement('div');
+        const label = document.createElement('label');
+        label.className = 'block text-xs uppercase tracking-wider text-gold-600 font-semibold mb-1';
+        label.textContent = f.label;
+        wrap.appendChild(label);
+
+        let input;
+        if (f.type === 'textarea') {
+          input = document.createElement('textarea');
+          input.rows = f.rows || 4;
+          input.className = 'w-full px-3.5 py-2.5 rounded-2xl bg-white gold-border text-sm text-wine-800 focus:outline-none focus:ring-2 focus:ring-gold-400/50';
+          input.value = f.value || '';
+        } else if (f.type === 'file') {
+          input = document.createElement('input');
+          input.type = 'file';
+          input.accept = 'image/*';
+          input.className = 'w-full text-xs text-wine-700 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:bg-blush-200 file:text-wine-800';
+        } else {
+          input = document.createElement('input');
+          input.type = f.type || 'text';
+          input.placeholder = f.placeholder || '';
+          input.className = 'w-full px-3.5 py-2.5 rounded-2xl bg-white gold-border text-sm text-wine-800 focus:outline-none focus:ring-2 focus:ring-gold-400/50';
+          input.value = f.value || '';
+        }
+        input.dataset.name = f.name;
+        wrap.appendChild(input);
+        box.appendChild(wrap);
+      });
+
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+
+      const close = () => {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      };
+
+      document.getElementById('edit-modal-cancel').onclick = close;
+      document.getElementById('edit-modal-save').onclick = () => {
+        const result = {};
+        box.querySelectorAll('[data-name]').forEach((el) => {
+          if (el.type === 'file') result[el.dataset.name] = el.files[0] || null;
+          else result[el.dataset.name] = el.value;
+        });
+        onSave(result, close);
+      };
+    }
+
+    // 2. Renderizar Linha do Tempo
+    function renderTimeline() {
+      const container = document.getElementById('timeline-container');
+      container.innerHTML = '';
+
+      state.timeline.forEach((item, idx) => {
+        const isLeft = idx % 2 === 0;
+        const row = document.createElement('div');
+        row.className = 'relative flex flex-col md:flex-row md:items-center reveal visible';
+
+        row.innerHTML = `
+          <div class="absolute left-4 md:left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-gold-400 border-4 border-blush-50 shadow-md z-10 top-6"></div>
+          <div class="w-full md:w-1/2 pl-11 md:pl-0 ${isLeft ? 'md:pr-10' : 'md:ml-auto md:pl-10'}">
+            <article class="bg-white/95 gold-border rounded-3xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-shadow">
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <div>
+                  <span class="text-[11px] uppercase tracking-[0.2em] text-gold-600 font-semibold">${formatDateBR(item.date)}</span>
+                  <h3 class="font-serif text-2xl text-wine-800 font-semibold leading-tight mt-0.5">${item.title}</h3>
+                  <p class="font-script text-xl text-gold-600">${item.subtitle}</p>
+                </div>
+                <button data-edit-tl="${item.id}" class="shrink-0 px-3 py-1 rounded-full bg-blush-100 hover:bg-blush-200 text-wine-700 text-[11px] uppercase tracking-wider font-medium transition-colors">
+                  Editar
+                </button>
+              </div>
+              ${item.image ? `<div class="my-3 rounded-2xl overflow-hidden aspect-[16/10] bg-blush-100"><img src="${item.image}" alt="${item.title}" class="w-full h-full object-cover" /></div>` : ''}
+              <p class="text-sm text-wine-700/85 leading-relaxed mt-2">${item.text}</p>
+            </article>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+
+      container.querySelectorAll('[data-edit-tl]').forEach((btn) => {
+        btn.onclick = () => {
+          const id = Number(btn.dataset.editTl);
+          const item = state.timeline.find((t) => t.id === id);
+          openEditModal(`Editar: ${item.title}`, [
+            { name: 'date', label: 'Data', type: 'date', value: item.date },
+            { name: 'subtitle', label: 'Pequena legenda', value: item.subtitle },
+            { name: 'text', label: 'Texto personalizado', type: 'textarea', value: item.text },
+            { name: 'image', label: 'Adicionar/trocar foto', type: 'file' },
+          ], (res, close) => {
+            item.date = res.date;
+            item.subtitle = res.subtitle.trim() || item.subtitle;
+            item.text = res.text.trim() || item.text;
+            const finish = () => {
+              saveState();
+              renderTimeline();
+              close();
+              showToast('Etapa atualizada com carinho!');
+            };
+            if (res.image) {
+              readImageFile(res.image, (dataUrl) => {
+                item.image = dataUrl;
+                finish();
+              });
+            } else {
+              finish();
+            }
+          });
+        };
+      });
+    }
+
+    // 3. Renderizar Galeria Polaroid
+    function renderGallery() {
+      const grid = document.getElementById('gallery-grid');
+      grid.innerHTML = '';
+
+      if (state.gallery.length === 0) {
+        const rotations = ['-rotate-2', 'rotate-1', '-rotate-1'];
+        for (let i = 0; i < 3; i++) {
+          const empty = document.createElement('button');
+          empty.className = `polaroid-card ${rotations[i]} p-3 pb-6 rounded-sm text-left w-full border border-gold-400/25`;
+          empty.innerHTML = `
+            <div class="aspect-square bg-blush-100/80 flex flex-col items-center justify-center text-center p-4 border border-dashed border-gold-400/50">
+              <span class="text-2xl text-gold-500 mb-2">＋</span>
+              <p class="font-serif text-lg text-wine-700">Espaço para uma foto nossa</p>
+              <p class="text-[11px] text-wine-600/70 mt-1">Toque para adicionar</p>
+            </div>
+            <p class="font-script text-2xl text-center text-wine-700/70 mt-3">Em breve...</p>
+          `;
+          empty.onclick = openAddPhotoModal;
+          grid.appendChild(empty);
+        }
+        return;
+      }
+
+      const rots = [-2, 1.5, -1, 2, -1.5, 1];
+      state.gallery.forEach((photo, idx) => {
+        const card = document.createElement('div');
+        card.className = 'polaroid-card p-3 pb-5 rounded-sm cursor-pointer border border-gold-400/25';
+        card.style.transform = `rotate(${rots[idx % rots.length]}deg)`;
+        card.innerHTML = `
+          <div class="aspect-square overflow-hidden bg-blush-100">
+            <img src="${photo.src}" alt="${photo.caption}" class="w-full h-full object-cover" />
+          </div>
+          <div class="mt-3 text-center px-1">
+            <p class="font-serif text-lg text-wine-800 leading-snug">${photo.caption || 'Nosso registro'}</p>
+            <p class="text-[10px] uppercase tracking-[0.2em] text-gold-600 mt-1">${formatDateBR(photo.date)}</p>
+          </div>
+        `;
+        card.onclick = () => openLightbox(photo);
+        grid.appendChild(card);
+      });
+    }
+
+    function openAddPhotoModal() {
+      openEditModal('Adicionar Polaroid', [
+        { name: 'image', label: 'Foto do dispositivo', type: 'file' },
+        { name: 'url', label: 'Ou link da imagem (opcional)', placeholder: 'https://...' },
+        { name: 'caption', label: 'Legenda romântica', placeholder: 'Ex.: Meu sorriso favorito' },
+        { name: 'date', label: 'Data', type: 'date' },
+      ], (res, close) => {
+        const finish = (src) => {
+          if (!src) {
+            showToast('Escolha uma foto ou cole um link.');
+            return;
+          }
+          state.gallery.unshift({
+            id: Date.now(),
+            src,
+            caption: res.caption.trim() || 'Meu registro favorito de nós',
+            date: res.date || '',
+          });
+          saveState();
+          renderGallery();
+          close();
+          showToast('Polaroid adicionada à galeria!');
+        };
+        if (res.image) readImageFile(res.image, finish);
+        else finish(res.url.trim());
+      });
+    }
+
+    function openLightbox(photo) {
+      activeLightboxId = photo.id;
+      document.getElementById('lightbox-img').src = photo.src;
+      document.getElementById('lightbox-caption').textContent = photo.caption;
+      document.getElementById('lightbox-date').textContent = formatDateBR(photo.date);
+      const modal = document.getElementById('lightbox-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    // 4. Renderizar 365 Motivos
+    function renderReasons() {
+      const grid = document.getElementById('reasons-grid');
+      grid.innerHTML = '';
+      const totalPages = Math.ceil(state.reasons.length / REASONS_PER_PAGE);
+      const start = (reasonsPage - 1) * REASONS_PER_PAGE;
+      const slice = state.reasons.slice(start, start + REASONS_PER_PAGE);
+
+      slice.forEach((reason, i) => {
+        const num = start + i + 1;
+        const card = document.createElement('div');
+        card.className = 'flip-card h-44 sm:h-48 cursor-pointer';
+        card.innerHTML = `
+          <div class="flip-card-inner">
+            <div class="flip-face bg-gradient-to-br from-blush-100 to-blush-200/70 gold-border flex flex-col items-center justify-center p-4 shadow-sm hover:shadow-md transition-shadow">
+              <span class="text-gold-500 text-xs mb-1">✦</span>
+              <p class="font-serif text-3xl text-wine-800 font-semibold">#${num}</p>
+              <p class="text-[10px] uppercase tracking-[0.2em] text-wine-600/80 mt-2">Toque para revelar</p>
+            </div>
+            <div class="flip-face flip-back bg-wine-800 text-blush-50 border border-gold-400/55 p-4 flex flex-col items-center justify-between text-center shadow-lg">
+              <span class="text-[10px] uppercase tracking-[0.22em] text-gold-300">Motivo #${num}</span>
+              <p class="font-serif italic text-sm sm:text-base leading-snug line-clamp-4">${reason}</p>
+              <button data-edit-reason="${num - 1}" class="text-[10px] uppercase tracking-wider text-gold-300 hover:text-white underline">
+                Editar
+              </button>
+            </div>
+          </div>
+        `;
+        card.addEventListener('click', (e) => {
+          if (e.target.dataset.editReason !== undefined) {
+            e.stopPropagation();
+            editReason(Number(e.target.dataset.editReason));
+            return;
+          }
+          card.classList.toggle('flipped');
+        });
+        grid.appendChild(card);
+      });
+
+      document.getElementById('reasons-page-info').textContent = `Página ${reasonsPage} de ${totalPages}`;
+      document.getElementById('reasons-prev').disabled = reasonsPage <= 1;
+      document.getElementById('reasons-next').disabled = reasonsPage >= totalPages;
+    }
+
+    function showFeaturedReason(idx, label) {
+      currentFeaturedReasonIdx = idx;
+      document.getElementById('featured-reason-label').textContent = `${label} • #${idx + 1}`;
+      document.getElementById('featured-reason-text').textContent = `“${state.reasons[idx]}”`;
+      document.getElementById('featured-reason-box').classList.remove('hidden');
+    }
+
+    function editReason(idx) {
+      openEditModal(`Personalizar motivo #${idx + 1}`, [
+        { name: 'text', label: 'Sua mensagem', type: 'textarea', value: state.reasons[idx] },
+      ], (res, close) => {
+        if (res.text.trim()) {
+          state.reasons[idx] = res.text.trim();
+          saveState();
+          renderReasons();
+          if (currentFeaturedReasonIdx === idx) {
+            document.getElementById('featured-reason-text').textContent = `“${state.reasons[idx]}”`;
+          }
+          showToast(`Motivo #${idx + 1} atualizado!`);
+        }
+        close();
+      });
+    }
+
+    // 5. Música
+    function renderMusic() {
+      document.getElementById('music-quote-text').textContent = state.musicQuote;
+      const audio = document.getElementById('couple-audio');
+      const note = document.getElementById('audio-empty-note');
+      if (state.musicUrl) {
+        audio.src = state.musicUrl;
+        audio.classList.remove('hidden');
+        note.classList.add('hidden');
+      }
+    }
+
+    // 6. Carta
+    function renderLetter() {
+      document.getElementById('letter-body').textContent = state.letter;
+    }
+
+    // 7. Futuro
+    function renderFuture() {
+      const grid = document.getElementById('future-grid');
+      grid.innerHTML = '';
+
+      state.future.forEach((cat) => {
+        const card = document.createElement('div');
+        card.className = 'bg-white/90 gold-border rounded-3xl p-6 shadow-md';
+
+        const itemsHtml = cat.items
+          .map(
+            (it) => `
+          <li class="flex items-center justify-between gap-3 py-2 border-b border-blush-100 last:border-0">
+            <label class="flex items-center gap-3 cursor-pointer flex-1">
+              <input type="checkbox" data-fut-cat="${cat.key}" data-fut-id="${it.id}" ${it.done ? 'checked' : ''} class="w-4 h-4 accent-wine-700 rounded" />
+              <span class="text-sm ${it.done ? 'line-through text-wine-600/50' : 'text-wine-800'}">${it.text}</span>
+            </label>
+            <button data-del-cat="${cat.key}" data-del-id="${it.id}" class="text-xs text-wine-600/50 hover:text-wine-800" title="Remover">✕</button>
+          </li>`
+          )
+          .join('');
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5 mb-4">
+            <span class="text-xl">${cat.icon}</span>
+            <h3 class="font-serif text-2xl text-wine-800 font-semibold">${cat.title}</h3>
+          </div>
+          <ul class="mb-4">${itemsHtml}</ul>
+          <form data-add-cat="${cat.key}" class="flex gap-2">
+            <input type="text" placeholder="Adicionar novo plano..." class="flex-1 px-3.5 py-2 rounded-full bg-blush-50 gold-border text-xs text-wine-800 placeholder:text-wine-600/50 focus:outline-none focus:ring-2 focus:ring-gold-400/40" />
+            <button type="submit" class="px-4 py-2 rounded-full bg-wine-700 hover:bg-wine-800 text-blush-50 text-xs uppercase tracking-wider font-medium transition-colors">
+              Add
+            </button>
+          </form>
+        `;
+        grid.appendChild(card);
+      });
+
+      grid.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.onchange = () => {
+          const cat = state.future.find((c) => c.key === cb.dataset.futCat);
+          const item = cat.items.find((i) => i.id === Number(cb.dataset.futId));
+          item.done = cb.checked;
+          saveState();
+          renderFuture();
+        };
+      });
+
+      grid.querySelectorAll('[data-del-cat]').forEach((btn) => {
+        btn.onclick = () => {
+          const cat = state.future.find((c) => c.key === btn.dataset.delCat);
+          cat.items = cat.items.filter((i) => i.id !== Number(btn.dataset.delId));
+          saveState();
+          renderFuture();
+        };
+      });
+
+      grid.querySelectorAll('form[data-add-cat]').forEach((form) => {
+        form.onsubmit = (e) => {
+          e.preventDefault();
+          const input = form.querySelector('input');
+          const text = input.value.trim();
+          if (!text) return;
+          const cat = state.future.find((c) => c.key === form.dataset.addCat);
+          cat.items.push({ id: Date.now(), text, done: false });
+          input.value = '';
+          saveState();
+          renderFuture();
+          showToast('Novo sonho adicionado!');
+        };
+      });
+    }
+
+    // 8. Animação de corações na Surpresa Final
+    function burstHearts() {
+      const symbols = ['❤️', '💖', '💕', '✨', '💗', '💛'];
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const h = document.createElement('div');
+          h.className = 'floating-heart';
+          h.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+          h.style.left = `${Math.random() * 96 + 2}%`;
+          h.style.fontSize = `${Math.random() * 20 + 18}px`;
+          h.style.setProperty('--dur', `${2.8 + Math.random() * 2.2}s`);
+          document.body.appendChild(h);
+          setTimeout(() => h.remove(), 5200);
+        }, i * 75);
+      }
+      document.getElementById('love-reply').classList.remove('opacity-0');
+    }
+
+    // Observador de entrada ao rolar
+    function initScrollReveal() {
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+          });
+        },
+        { threshold: 0.12 }
+      );
+      document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    }
+
+    // Eventos iniciais
+    document.addEventListener('DOMContentLoaded', () => {
+      initSparkles();
+      updateCounter();
+      setInterval(updateCounter, 1000);
+      renderStaticPhotos();
+      renderTimeline();
+      renderGallery();
+      renderReasons();
+      renderMusic();
+      renderLetter();
+      renderFuture();
+      initScrollReveal();
+
+      // Menu mobile
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileBtn.onclick = () => mobileMenu.classList.toggle('hidden');
+      document.querySelectorAll('.mobile-link').forEach((l) => {
+        l.onclick = () => mobileMenu.classList.add('hidden');
+      });
+
+      // Upload fotos fixas
+      document.getElementById('hero-photo-input').onchange = (e) => {
+        readImageFile(e.target.files[0], (dataUrl) => {
+          state.heroPhoto = dataUrl;
+          saveState();
+          renderStaticPhotos();
+          showToast('Foto principal atualizada!');
+        });
+      };
+      document.getElementById('final-photo-input').onchange = (e) => {
+        readImageFile(e.target.files[0], (dataUrl) => {
+          state.finalPhoto = dataUrl;
+          saveState();
+          renderStaticPhotos();
+          showToast('Foto final atualizada!');
+        });
+      };
+      document.getElementById('music-cover-input').onchange = (e) => {
+        readImageFile(e.target.files[0], (dataUrl) => {
+          state.musicCover = dataUrl;
+          saveState();
+          renderStaticPhotos();
+          showToast('Capa da música atualizada!');
+        });
+      };
+
+      // Galeria
+      document.getElementById('open-add-photo-btn').onclick = openAddPhotoModal;
+      document.getElementById('lightbox-close').onclick = () => {
+        document.getElementById('lightbox-modal').classList.add('hidden');
+        document.getElementById('lightbox-modal').classList.remove('flex');
+      };
+      document.getElementById('lightbox-delete').onclick = () => {
+        state.gallery = state.gallery.filter((p) => p.id !== activeLightboxId);
+        saveState();
+        renderGallery();
+        document.getElementById('lightbox-modal').classList.add('hidden');
+        document.getElementById('lightbox-modal').classList.remove('flex');
+        showToast('Foto removida da galeria.');
+      };
+
+      // 365 Motivos
+      document.getElementById('reasons-prev').onclick = () => {
+        if (reasonsPage > 1) {
+          reasonsPage--;
+          renderReasons();
+        }
+      };
+      document.getElementById('reasons-next').onclick = () => {
+        if (reasonsPage < Math.ceil(state.reasons.length / REASONS_PER_PAGE)) {
+          reasonsPage++;
+          renderReasons();
+        }
+      };
+      document.getElementById('random-reason-btn').onclick = () => {
+        const idx = Math.floor(Math.random() * state.reasons.length);
+        showFeaturedReason(idx, 'Motivo sorteado');
+      };
+      document.getElementById('reason-of-day-btn').onclick = () => {
+        const now = new Date();
+        const start = new Date(now.getFullYear(), 0, 0);
+        const dayOfYear = Math.floor((now - start) / 86400000);
+        const idx = (dayOfYear - 1) % 365;
+        showFeaturedReason(idx, 'Motivo do dia');
+      };
+      document.getElementById('reason-search-btn').onclick = () => {
+        const n = Number(document.getElementById('reason-search').value);
+        if (n >= 1 && n <= 365) {
+          reasonsPage = Math.ceil(n / REASONS_PER_PAGE);
+          renderReasons();
+          showFeaturedReason(n - 1, 'Motivo escolhido');
+        } else {
+          showToast('Digite um número entre 1 e 365.');
+        }
+      };
+      document.getElementById('close-featured-reason').onclick = () => {
+        document.getElementById('featured-reason-box').classList.add('hidden');
+      };
+      document.getElementById('edit-featured-reason-btn').onclick = () => {
+        if (currentFeaturedReasonIdx !== null) editReason(currentFeaturedReasonIdx);
+      };
+
+      // Música
+      const audioEl = document.getElementById('couple-audio');
+      const vinyl = document.getElementById('vinyl-disc');
+      audioEl.addEventListener('play', () => vinyl.classList.add('vinyl-spinning'));
+      audioEl.addEventListener('pause', () => vinyl.classList.remove('vinyl-spinning'));
+      audioEl.addEventListener('ended', () => vinyl.classList.remove('vinyl-spinning'));
+
+      document.getElementById('save-audio-url-btn').onclick = () => {
+        const url = document.getElementById('audio-url-input').value.trim();
+        if (!url) return showToast('Cole um link direto de áudio (.mp3).');
+        state.musicUrl = url;
+        saveState();
+        renderMusic();
+        showToast('Link de áudio adicionado!');
+      };
+      document.getElementById('audio-file-input').onchange = (e) => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const objUrl = URL.createObjectURL(file);
+        audioEl.src = objUrl;
+        audioEl.classList.remove('hidden');
+        document.getElementById('audio-empty-note').classList.add('hidden');
+        showToast('Áudio carregado! Toque em play quando quiser.');
+      };
+      document.getElementById('edit-music-quote-btn').onclick = () => {
+        openEditModal('Editar frase da música', [
+          { name: 'quote', label: 'Por que essa música me lembra você', type: 'textarea', value: state.musicQuote },
+        ], (res, close) => {
+          if (res.quote.trim()) {
+            state.musicQuote = res.quote.trim();
+            saveState();
+            renderMusic();
+            showToast('Frase atualizada!');
+          }
+          close();
+        });
+      };
+
+      // Carta interativa
+      const envClosed = document.getElementById('envelope-closed');
+      const letterCard = document.getElementById('letter-content-card');
+      envClosed.onclick = () => {
+        envClosed.classList.add('hidden');
+        letterCard.classList.remove('hidden');
+      };
+      document.getElementById('close-letter-btn').onclick = () => {
+        letterCard.classList.add('hidden');
+        envClosed.classList.remove('hidden');
+      };
+      document.getElementById('edit-letter-btn').onclick = () => {
+        openEditModal('Editar sua carta para Wendy', [
+          { name: 'letter', label: 'Texto da carta', type: 'textarea', rows: 10, value: state.letter },
+        ], (res, close) => {
+          if (res.letter.trim()) {
+            state.letter = res.letter;
+            saveState();
+            renderLetter();
+            showToast('Carta salva com amor!');
+          }
+          close();
+        });
+      };
+
+      // Surpresa Final
+      document.getElementById('love-burst-btn').onclick = burstHearts;
+    });
+  </script>
+</body>
+</html>
